@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Годовой прогноз 2026 — Сервисы Альфа-Капитал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --ac-red:#E61E14; --ac-red-hover:#CC1A11;
+  --ac-white:#FFFFFF; --ac-black:#1E1E1E;
+  --ac-platinum:#E0E3E6; --ac-graphite:#494C53; --ac-graphite-50:#929498;
+  --ac-surface-1:#FFFFFF; --ac-surface-2:#F9F9FA; --ac-surface-3:#F3F4F5;
+  --ac-success:#00BA38; --ac-warning:#FF9720; --ac-error:#E61E14; --ac-info:#1E62D2;
+  --ac-success-bg:#CCF1D7; --ac-warning-bg:#FFE8CC; --ac-error-bg:#FDDCDA; --ac-info-bg:#C3D7F7;
+  --ac-success-text:#0a7a28; --ac-warning-text:#8a5a00; --ac-error-text:#b01810; --ac-info-text:#154a9e;
+  --ac-chart-1:#E61E14; --ac-chart-2:#5B7B9A; --ac-chart-3:#C4956A; --ac-chart-4:#7B8E7B; --ac-chart-5:#9A8BB0; --ac-chart-6:#B0947A; --ac-chart-7:#8A8D91; --ac-chart-8:#C2B5A5;
+  --ac-space-xs:8px; --ac-space-sm:16px; --ac-space-md:24px; --ac-space-lg:32px; --ac-space-xl:48px; --ac-space-2xl:64px; --ac-space-3xl:96px;
+  --ac-radius-sm:4px; --ac-radius-md:8px; --ac-radius-lg:12px; --ac-radius-xl:16px; --ac-radius-2xl:24px; --ac-radius-full:9999px;
+  --ac-font-primary:'TT Norms Pro','Inter',sans-serif;
+  --ac-font-hero:clamp(40px,5vw,72px); --ac-font-h1:clamp(32px,4vw,48px); --ac-font-h2:clamp(24px,3vw,32px); --ac-font-h3:clamp(20px,2.5vw,24px);
+  --ac-ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ac-duration-fast:150ms; --ac-duration-normal:250ms; --ac-duration-slow:400ms;
+  --ac-shadow-xs:0 1px 2px rgba(30,30,30,.04);
+  --ac-shadow-sm:0 2px 4px rgba(30,30,30,.06);
+  --ac-shadow-md:0 4px 12px rgba(30,30,30,.08);
+  --ac-shadow-lg:0 8px 24px rgba(30,30,30,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:var(--ac-font-primary);background:var(--ac-surface-2);color:var(--ac-black);-webkit-font-smoothing:antialiased;line-height:1.6}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.container{max-width:1280px;margin:0 auto;padding:var(--ac-space-2xl) var(--ac-space-md)}
+@media(min-width:768px){.container{padding:var(--ac-space-3xl) var(--ac-space-xl)}}
+
+/* Hero */
+.hero{margin-bottom:var(--ac-space-2xl)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:var(--ac-space-xs);font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ac-red);padding:6px 12px;background:var(--ac-error-bg);border-radius:var(--ac-radius-full);margin-bottom:var(--ac-space-md)}
+.hero h1{font-size:var(--ac-font-h1);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:var(--ac-space-sm);max-width:18ch}
+.hero .lede{font-size:18px;color:var(--ac-graphite);max-width:65ch}
+.hero .meta{display:flex;gap:var(--ac-space-md);margin-top:var(--ac-space-md);font-size:13px;color:var(--ac-graphite-50)}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* KPI cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--ac-space-md);margin-bottom:var(--ac-space-2xl)}
+.kpi{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);padding:var(--ac-space-md);box-shadow:var(--ac-shadow-sm);transition:transform var(--ac-duration-fast) var(--ac-ease),box-shadow var(--ac-duration-fast) var(--ac-ease)}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--ac-shadow-md)}
+.kpi .label{font-size:12px;color:var(--ac-graphite);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:var(--ac-space-xs)}
+.kpi .value{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi .value .unit{font-size:16px;color:var(--ac-graphite-50);font-weight:500;margin-left:4px}
+.kpi .delta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:var(--ac-radius-full)}
+.kpi .delta.pos{background:var(--ac-success-bg);color:var(--ac-success-text)}
+.kpi .delta.neu{background:var(--ac-surface-3);color:var(--ac-graphite)}
+.kpi.hero-kpi{background:var(--ac-black);color:var(--ac-white)}
+.kpi.hero-kpi .label{color:rgba(255,255,255,.6)}
+.kpi.hero-kpi .value{color:var(--ac-white)}
+
+/* Section */
+section{margin-bottom:var(--ac-space-2xl)}
+section h2{font-size:var(--ac-font-h2);font-weight:700;letter-spacing:-.01em;margin-bottom:var(--ac-space-xs);display:flex;align-items:center;gap:var(--ac-space-sm)}
+section .section-sub{color:var(--ac-graphite);margin-bottom:var(--ac-space-lg);max-width:75ch}
+section h2 .icon{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;background:var(--ac-error-bg);color:var(--ac-red);border-radius:var(--ac-radius-md)}
+
+/* Table */
+.card{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);box-shadow:var(--ac-shadow-sm);overflow:hidden}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px var(--ac-space-md);text-align:left;border-bottom:1px solid var(--ac-surface-3)}
+th{background:var(--ac-surface-2);font-size:12px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:var(--ac-graphite);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{transition:background var(--ac-duration-fast)}
+tbody tr:hover{background:var(--ac-surface-2)}
+tbody tr.total{background:var(--ac-surface-3);font-weight:700}
+tbody tr.total td{border-bottom:none}
+.bar-cell{position:relative;min-width:160px}
+.bar-cell .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(230,30,20,.12),rgba(230,30,20,.04));border-right:2px solid var(--ac-red);z-index:0}
+.bar-cell .bar-text{position:relative;z-index:1;padding-left:var(--ac-space-sm)}
+
+/* Two-column */
+.two-col{display:grid;grid-template-columns:1fr;gap:var(--ac-space-md)}
+@media(min-width:900px){.two-col{grid-template-columns:1fr 1fr}}
+
+/* Scenarios */
+.scenarios{display:grid;grid-template-columns:1fr;gap:var(--ac-space-md)}
+@media(min-width:768px){.scenarios{grid-template-columns:repeat(3,1fr)}}
+.scenario{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);padding:var(--ac-space-md);box-shadow:var(--ac-shadow-sm);position:relative;overflow:hidden;transition:transform var(--ac-duration-fast) var(--ac-ease),box-shadow var(--ac-duration-fast) var(--ac-ease)}
+.scenario:hover{transform:translateY(-2px);box-shadow:var(--ac-shadow-md)}
+.scenario .accent{position:absolute;left:0;top:0;bottom:0;width:4px}
+.scenario.pessimistic .accent{background:var(--ac-graphite-50)}
+.scenario.base .accent{background:var(--ac-red)}
+.scenario.optimistic .accent{background:var(--ac-success)}
+.scenario .name{font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;color:var(--ac-graphite);margin-bottom:var(--ac-space-xs)}
+.scenario .headline{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-bottom:var(--ac-space-xs);line-height:1.1}
+.scenario .headline .unit{font-size:14px;font-weight:500;color:var(--ac-graphite-50);margin-left:4px}
+.scenario .desc{font-size:13px;color:var(--ac-graphite);margin-bottom:var(--ac-space-sm)}
+.scenario .stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--ac-space-xs);padding-top:var(--ac-space-sm);border-top:1px solid var(--ac-surface-3)}
+.scenario .stats .stat .stat-label{font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600;margin-bottom:2px}
+.scenario .stats .stat .stat-value{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.scenario.base{border:2px solid var(--ac-red)}
+.scenario.base .name{color:var(--ac-red)}
+
+/* Charts */
+.chart-card{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);box-shadow:var(--ac-shadow-sm);padding:var(--ac-space-md)}
+.chart-card h3{font-size:var(--ac-font-h3);font-weight:700;margin-bottom:var(--ac-space-xs)}
+.chart-card .chart-sub{font-size:13px;color:var(--ac-graphite);margin-bottom:var(--ac-space-md)}
+.chart-canvas-wrap{position:relative;height:340px}
+@media(min-width:768px){.chart-canvas-wrap{height:380px}}
+
+/* Risks */
+.risks{display:grid;grid-template-columns:1fr;gap:var(--ac-space-md)}
+@media(min-width:768px){.risks{grid-template-columns:repeat(2,1fr)}}
+.risk{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);padding:var(--ac-space-md);box-shadow:var(--ac-shadow-sm);display:flex;gap:var(--ac-space-sm);align-items:flex-start;transition:transform var(--ac-duration-fast) var(--ac-ease)}
+.risk:hover{transform:translateY(-2px);box-shadow:var(--ac-shadow-md)}
+.risk .badge{flex-shrink:0;width:40px;height:40px;border-radius:var(--ac-radius-md);background:var(--ac-warning-bg);color:var(--ac-warning-text);display:flex;align-items:center;justify-content:center}
+.risk .body h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.risk .body p{font-size:14px;color:var(--ac-graphite);line-height:1.5}
+.risk.severity-high .badge{background:var(--ac-error-bg);color:var(--ac-error-text)}
+.risk.severity-med .badge{background:var(--ac-warning-bg);color:var(--ac-warning-text)}
+.risk.severity-low .badge{background:var(--ac-info-bg);color:var(--ac-info-text)}
+
+/* Highlight callout */
+.callout{background:linear-gradient(135deg,#1E1E1E,#2c2c2e);color:var(--ac-white);border-radius:var(--ac-radius-xl);padding:var(--ac-space-xl);margin-bottom:var(--ac-space-2xl);position:relative;overflow:hidden}
+.callout::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(230,30,20,.4),transparent 70%);border-radius:50%}
+.callout .label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ac-red);font-weight:700;margin-bottom:var(--ac-space-xs)}
+.callout h3{font-size:var(--ac-font-h3);font-weight:700;margin-bottom:var(--ac-space-sm);max-width:24ch;line-height:1.2;position:relative}
+.callout p{color:rgba(255,255,255,.75);font-size:15px;max-width:65ch;position:relative}
+
+/* Footer */
+footer{text-align:center;padding:var(--ac-space-xl) 0;color:var(--ac-graphite-50);font-size:13px;border-top:1px solid var(--ac-surface-3);margin-top:var(--ac-space-2xl)}
+footer a{color:var(--ac-red);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* Method block */
+.method{font-size:13px;color:var(--ac-graphite);background:var(--ac-surface-1);border-left:3px solid var(--ac-platinum);padding:var(--ac-space-sm) var(--ac-space-md);border-radius:0 var(--ac-radius-md) var(--ac-radius-md) 0;margin-top:var(--ac-space-md)}
+.method strong{color:var(--ac-black)}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="eyebrow"><i data-lucide="trending-up" width="14" height="14"></i> Прогноз 2026</span>
+  <h1>Годовой прогноз сервисов и сценарии по Альфа Плюс</h1>
+  <p class="lede">Базовый сценарий — выход к концу 2026 на <strong>~228 млн ₽</strong>, +14% к плану 200 млн. Драйвер — Альфа Плюс с растущей подписной базой.</p>
+  <div class="meta">
+    <span><i data-lucide="calendar" width="14" height="14"></i> Дата отсечки: 29 июня 2026</span>
+    <span><i data-lucide="database" width="14" height="14"></i> Период факта: H1 2026 (январь–июнь)</span>
+  </div>
+</header>
+
+<div class="kpi-grid">
+  <div class="kpi hero-kpi">
+    <div class="label">Итого по году (базовый)</div>
+    <div class="value tabular-nums">~228<span class="unit">млн ₽</span></div>
+    <span class="delta pos"><i data-lucide="arrow-up-right" width="14" height="14"></i> +14% к плану</span>
+  </div>
+  <div class="kpi">
+    <div class="label">H1 2026 факт</div>
+    <div class="value tabular-nums">90,1<span class="unit">млн ₽</span></div>
+    <span class="delta neu">45% годового плана</span>
+  </div>
+  <div class="kpi">
+    <div class="label">Альфа Плюс — год (базовый)</div>
+    <div class="value tabular-nums">~154<span class="unit">млн ₽</span></div>
+    <span class="delta pos">+99 млн в H2</span>
+  </div>
+  <div class="kpi">
+    <div class="label">База подписок к декабрю</div>
+    <div class="value tabular-nums">~11 700</div>
+    <span class="delta pos">+4 800 к июню</span>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="label">Главный инсайт</div>
+  <h3>Линейная экстраполяция занижает прогноз почти на 50 млн ₽</h3>
+  <p>Альфа Плюс растёт не линейно по выручке, а через накопление подписной базы. База ×2,2 за полугодие, ARPU стабилен. Корректная модель: выручка = средняя база × ARPU, а не «×2 от H1». Это переводит прогноз с 180 → 228 млн ₽.</p>
+</div>
+
+<section>
+  <h2><span class="icon"><i data-lucide="layout-grid" width="20" height="20"></i></span> Годовой прогноз по направлениям</h2>
+  <p class="section-sub">Прогноз H2 строится на тренде последних 3 месяцев и поведении подписной базы. Доля — относительно итога по году.</p>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Направление</th>
+            <th class="num">H1 2026 факт, млн ₽</th>
+            <th class="num">H2 прогноз, млн ₽</th>
+            <th class="num">Год, млн ₽</th>
+            <th class="num">Доля в году</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Альфа Плюс</strong></td><td class="num">54,5</td><td class="num">99,5</td><td class="num"><strong>154,0</strong></td><td class="num">67,5%</td></tr>
+          <tr><td>Pro уведомления</td><td class="num">15,4</td><td class="num">17,0</td><td class="num">32,4</td><td class="num">14,2%</td></tr>
+          <tr><td>Срочный вывод</td><td class="num">14,8</td><td class="num">16,0</td><td class="num">30,8</td><td class="num">13,5%</td></tr>
+          <tr><td>Налоги</td><td class="num">3,9</td><td class="num">4,5</td><td class="num">8,4</td><td class="num">3,7%</td></tr>
+          <tr><td>Наследство и дарение</td><td class="num">1,2</td><td class="num">1,2</td><td class="num">2,4</td><td class="num">1,1%</td></tr>
+          <tr><td>Автовывод купонов</td><td class="num">0,14</td><td class="num">0,2</td><td class="num">0,3</td><td class="num">0,1%</td></tr>
+          <tr class="total"><td>ИТОГО</td><td class="num">90,0</td><td class="num">138,4</td><td class="num">228,4</td><td class="num">100%</td></tr>
+          <tr class="total"><td>План 2026</td><td class="num">—</td><td class="num">—</td><td class="num">200,0</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="method"><strong>Метод:</strong> по сервисам, кроме Альфа Плюс, использована линейная экстраполяция с поправкой на тренд последнего квартала. По Альфа Плюс — модель «база × ARPU», см. ниже.</div>
+</section>
+
+<section>
+  <h2><span class="icon"><i data-lucide="bar-chart-3" width="20" height="20"></i></span> Структура выручки</h2>
+  <p class="section-sub">H1 факт vs H2 прогноз по каждому направлению. Альфа Плюс масштабируется в H2 из-за роста подписной базы.</p>
+  <div class="chart-card">
+    <h3>H1 факт и H2 прогноз, млн ₽</h3>
+    <div class="chart-sub">Stacked bars — H1 (факт, тёмный) и H2 (прогноз, светлый)</div>
+    <div class="chart-canvas-wrap"><canvas id="chartServices"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="icon"><i data-lucide="zap" width="20" height="20"></i></span> Альфа Плюс — три сценария</h2>
+  <p class="section-sub">Базовый сценарий: приток ~1 000 подписок/мес сохраняется, ARPU стабилизируется на 1 780 ₽, churn в текущих рамках. Пессимизм — приток новых клиентов падает на 30%, ARPU 1 700 ₽. Оптимизм — приток растёт, ARPU 1 850 ₽.</p>
+  <div class="scenarios">
+    <div class="scenario pessimistic">
+      <div class="accent"></div>
+      <div class="name">Пессимистический</div>
+      <div class="headline tabular-nums">~130<span class="unit">млн ₽</span></div>
+      <div class="desc">Приток падает, отток ускоряется. CAC растёт быстрее, чем приходит выручка.</div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">База к декабрю</div><div class="stat-value">~9 800</div></div>
+        <div class="stat"><div class="stat-label">ARPU</div><div class="stat-value">1 700 ₽</div></div>
+      </div>
+    </div>
+    <div class="scenario base">
+      <div class="accent"></div>
+      <div class="name">Базовый</div>
+      <div class="headline tabular-nums">~154<span class="unit">млн ₽</span></div>
+      <div class="desc">Приток новых ~1 000/мес стабилен, churn в текущих рамках, ARPU удерживается.</div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">База к декабрю</div><div class="stat-value">~11 700</div></div>
+        <div class="stat"><div class="stat-label">ARPU</div><div class="stat-value">1 780 ₽</div></div>
+      </div>
+    </div>
+    <div class="scenario optimistic">
+      <div class="accent"></div>
+      <div class="name">Оптимистический</div>
+      <div class="headline tabular-nums">~170<span class="unit">млн ₽</span></div>
+      <div class="desc">Маркетинг разгоняет приток, тариф восстанавливается, отток под контролем.</div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">База к декабрю</div><div class="stat-value">~12 700</div></div>
+        <div class="stat"><div class="stat-label">ARPU</div><div class="stat-value">1 850 ₽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="icon"><i data-lucide="line-chart" width="20" height="20"></i></span> Подписная база Альфа Плюс</h2>
+  <p class="section-sub">Факт июль 2025 — июнь 2026 и три сценария до декабря 2026. База на 30 июня 2026 — 6 918 активных подписок.</p>
+  <div class="chart-card">
+    <h3>Активные подписки, накопительно</h3>
+    <div class="chart-sub">Сплошная линия — факт, пунктир — прогноз по сценариям</div>
+    <div class="chart-canvas-wrap"><canvas id="chartSubs"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="icon"><i data-lucide="activity" width="20" height="20"></i></span> Когортная экономика подписки</h2>
+  <p class="section-sub">За 12 месяцев активировано 14 596 подписок, отключено 7 678. Когортный отток — 52,6%. Это базовая метрика, заложенная в модель.</p>
+  <div class="two-col">
+    <div class="card" style="padding:var(--ac-space-md)">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:var(--ac-space-md)">Ключевые метрики</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--ac-space-sm)">
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">Активировано (12 мес)</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px">14 596</div></div>
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">Отключено</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px">7 678</div></div>
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">Активный портфель</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--ac-red)">6 918</div></div>
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">Когортный отток</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--ac-warning-text)">52,6%</div></div>
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">ARPU H1 2026</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px">1 839 ₽</div></div>
+        <div><div style="font-size:11px;text-transform:uppercase;color:var(--ac-graphite-50);letter-spacing:.4px;font-weight:600">ARPU июнь 2026</div><div class="tabular-nums" style="font-size:24px;font-weight:700;margin-top:4px">1 732 ₽</div></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Активации: новые vs возвратные клиенты</h3>
+      <div class="chart-sub">Канал «старых» клиентов иссякает (1 052 → 220), рост держится на новых</div>
+      <div class="chart-canvas-wrap" style="height:280px"><canvas id="chartActivations"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="icon"><i data-lucide="alert-triangle" width="20" height="20"></i></span> Ключевые риски</h2>
+  <p class="section-sub">Что может сдвинуть прогноз вниз и за чем держать фокус во II полугодии.</p>
+  <div class="risks">
+    <div class="risk severity-high">
+      <div class="badge"><i data-lucide="users-round" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>Когортный отток 52,6%</h4>
+        <p>Из 6 918 активных подписок ~3 500 уйдут, если поведение клиентов не изменится. Маскируется новыми притоками — нужно отслеживать ретеншн по когортам.</p>
+      </div>
+    </div>
+    <div class="risk severity-high">
+      <div class="badge"><i data-lucide="user-minus" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>Иссякает канал «своих» клиентов</h4>
+        <p>Активации старыми клиентами упали 1 052 → 220 за 10 месяцев. Дальнейший рост — CAC-зависимая история на холодных клиентах.</p>
+      </div>
+    </div>
+    <div class="risk severity-med">
+      <div class="badge"><i data-lucide="trending-down" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>ARPU дрейфует вниз</h4>
+        <p>1 839 ₽ H1 → 1 732 ₽ июнь. Если тренд продолжится, к декабрю 1 650 ₽ — минус 5–8 млн ₽ с годовой выручки.</p>
+      </div>
+    </div>
+    <div class="risk severity-med">
+      <div class="badge"><i data-lucide="calendar-clock" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>Налоги — недогон без активации</h4>
+        <p>H1 всего 3,9 млн ₽. Нужна целевая кампания к декларационному периоду Q3–Q4, иначе год закроется на ~8 млн вместо потенциальных 12–15.</p>
+      </div>
+    </div>
+    <div class="risk severity-low">
+      <div class="badge"><i data-lucide="x-circle" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>Автовывод купонов — 0,16% выручки</h4>
+        <p>Управленческое решение: инвестировать в продвижение или снимать с витрины. Текущая контрибуция несущественна.</p>
+      </div>
+    </div>
+    <div class="risk severity-low">
+      <div class="badge"><i data-lucide="info" width="20" height="20"></i></div>
+      <div class="body">
+        <h4>Сезонность H2 не подтверждена</h4>
+        <p>Прогноз исходит из стабильного притока в июле–августе. Если летняя просадка окажется глубже исторической, отыгрываем осенью.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Подготовлено для команды прямых продаж. Источник данных — выгрузки из системы по итогам H1 2026 и динамике подписной базы Альфа Плюс с июля 2025.
+</footer>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+const tickFmt = v => v.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const fontFamily = "'Inter','TT Norms Pro',sans-serif";
+
+Chart.defaults.font.family = fontFamily;
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#494C53';
+
+const services = ['Альфа Плюс','Pro уведомления','Срочный вывод','Налоги','Наследство\nи дарение','Автовывод\nкупонов'];
+const h1 = [54.5,15.4,14.8,3.9,1.2,0.14];
+const h2 = [99.5,17.0,16.0,4.5,1.2,0.2];
+
+new Chart(document.getElementById('chartServices').getContext('2d'),{
+  type:'bar',
+  data:{labels:services,datasets:[
+    {label:'H1 2026 (факт)',data:h1,backgroundColor:'#E61E14',borderRadius:6,maxBarThickness:64},
+    {label:'H2 2026 (прогноз)',data:h2,backgroundColor:'#FAD2B4',borderRadius:6,maxBarThickness:64}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'top',align:'end',labels:{boxWidth:12,boxHeight:12,padding:16,font:{weight:'600'}}},
+      tooltip:{backgroundColor:'#1E1E1E',titleFont:{weight:'700'},bodyFont:{family:fontFamily},padding:12,callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y} млн ₽`}}
+    },
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{weight:'500'}}},
+      y:{stacked:true,grid:{color:'#F3F4F5'},ticks:{callback:v=>v+' млн',font:{weight:'500'}}}
+    }
+  }
+});
+
+const months = ['Июл 25','Авг 25','Сен 25','Окт 25','Ноя 25','Дек 25','Янв 26','Фев 26','Мар 26','Апр 26','Май 26','Июн 26','Июл','Авг','Сен','Окт','Ноя','Дек'];
+const factSubs = [54,716,1297,1843,2356,2864,3149,3720,4594,5325,5960,6918,null,null,null,null,null,null];
+const baseProj = [null,null,null,null,null,null,null,null,null,null,null,6918,7720,8520,9320,10120,10920,11720];
+const pessProj = [null,null,null,null,null,null,null,null,null,null,null,6918,7400,7850,8350,8850,9320,9800];
+const optProj = [null,null,null,null,null,null,null,null,null,null,null,6918,7900,8870,9870,10820,11770,12700];
+
+new Chart(document.getElementById('chartSubs').getContext('2d'),{
+  type:'line',
+  data:{labels:months,datasets:[
+    {label:'Факт',data:factSubs,borderColor:'#E61E14',backgroundColor:'rgba(230,30,20,.10)',borderWidth:3,pointRadius:4,pointBackgroundColor:'#E61E14',tension:.25,fill:true,spanGaps:false},
+    {label:'Базовый',data:baseProj,borderColor:'#E61E14',borderDash:[6,4],borderWidth:2,pointRadius:3,pointBackgroundColor:'#E61E14',tension:.25,fill:false},
+    {label:'Пессимистический',data:pessProj,borderColor:'#8A8D91',borderDash:[6,4],borderWidth:2,pointRadius:3,pointBackgroundColor:'#8A8D91',tension:.25,fill:false},
+    {label:'Оптимистический',data:optProj,borderColor:'#00BA38',borderDash:[6,4],borderWidth:2,pointRadius:3,pointBackgroundColor:'#00BA38',tension:.25,fill:false}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'top',align:'end',labels:{boxWidth:12,boxHeight:12,padding:16,font:{weight:'600'}}},
+      tooltip:{backgroundColor:'#1E1E1E',padding:12,callbacks:{label:c=>c.parsed.y===null?null:`${c.dataset.label}: ${tickFmt(c.parsed.y)}`}}
+    },
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:'#F3F4F5'},ticks:{callback:v=>tickFmt(v),font:{weight:'500'}}}
+    }
+  }
+});
+
+const actMonths = ['Авг 25','Сен 25','Окт 25','Ноя 25','Дек 25','Янв 26','Фев 26','Мар 26','Апр 26','Май 26','Июн 26'];
+const oldClients = [1052,882,761,607,516,202,336,400,321,238,220];
+const newClients = [826,735,676,722,620,435,820,1238,981,868,1006];
+
+new Chart(document.getElementById('chartActivations').getContext('2d'),{
+  type:'bar',
+  data:{labels:actMonths,datasets:[
+    {label:'Старые клиенты',data:oldClients,backgroundColor:'#929498',borderRadius:4,maxBarThickness:36},
+    {label:'Новые клиенты',data:newClients,backgroundColor:'#E61E14',borderRadius:4,maxBarThickness:36}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'top',align:'end',labels:{boxWidth:12,boxHeight:12,padding:12,font:{weight:'600'}}},
+      tooltip:{backgroundColor:'#1E1E1E',padding:10}
+    },
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{weight:'500'}}},
+      y:{stacked:true,grid:{color:'#F3F4F5'},ticks:{font:{weight:'500'}}}
+    }
+  }
+});
+</script>
+</body>
+</html>
