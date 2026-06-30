@@ -147,6 +147,27 @@ td.neu{color:var(--ac-graphite)}
 .findings{list-style:none;padding:0;display:grid;gap:var(--ac-space-sm)}
 .findings li{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);padding:var(--ac-space-md);box-shadow:var(--ac-shadow-xs);border-left:3px solid var(--ac-red);font-size:15px;line-height:1.6}
 
+/* Comments theme cards */
+.theme-grid{display:grid;grid-template-columns:1fr;gap:var(--ac-space-md)}
+@media(min-width:640px){.theme-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.theme-grid{grid-template-columns:repeat(3,1fr)}}
+.theme-card{background:var(--ac-surface-1);border-radius:var(--ac-radius-lg);box-shadow:var(--ac-shadow-sm);padding:var(--ac-space-md);display:flex;flex-direction:column;gap:var(--ac-space-sm);transition:transform var(--ac-duration-fast) var(--ac-ease),box-shadow var(--ac-duration-fast) var(--ac-ease);border-top:3px solid var(--ac-platinum)}
+.theme-card:hover{transform:translateY(-2px);box-shadow:var(--ac-shadow-md)}
+.theme-card.is-positive{background:linear-gradient(180deg,var(--ac-success-bg) 0%,var(--ac-surface-1) 70%);border-top-color:var(--ac-success)}
+.theme-card .theme-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ac-space-xs)}
+.theme-card .theme-title{display:flex;align-items:center;gap:var(--ac-space-xs);font-weight:700;font-size:15px;line-height:1.25}
+.theme-card .theme-title .ic{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:var(--ac-error-bg);color:var(--ac-red);border-radius:var(--ac-radius-sm);flex-shrink:0}
+.theme-card.is-positive .theme-title .ic{background:var(--ac-success-bg);color:var(--ac-success-text)}
+.theme-card .theme-title .ic svg{width:18px;height:18px}
+.theme-card .theme-stat{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--ac-black);white-space:nowrap}
+.theme-card .theme-stat .unit{font-size:11px;color:var(--ac-graphite-50);font-weight:500;margin-left:2px;letter-spacing:0}
+.theme-card .theme-quotes{list-style:none;padding:0;display:grid;gap:6px;margin-top:auto}
+.theme-card .theme-quotes li{font-size:13px;color:var(--ac-graphite);font-style:italic;line-height:1.4;padding-left:10px;border-left:2px solid var(--ac-surface-3)}
+.theme-card.is-positive .theme-quotes li{border-left-color:var(--ac-success)}
+.theme-card .theme-sub{font-size:11px;color:var(--ac-graphite-50);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.disclaimer{background:var(--ac-warning-bg);color:var(--ac-warning-text);border-radius:var(--ac-radius-md);padding:var(--ac-space-sm) var(--ac-space-md);font-size:13px;margin-bottom:var(--ac-space-md);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.disclaimer svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+
 /* Footer */
 .footer{margin-top:var(--ac-space-2xl);padding-top:var(--ac-space-lg);border-top:1px solid var(--ac-surface-3);font-size:13px;color:var(--ac-graphite-50);display:flex;flex-wrap:wrap;gap:var(--ac-space-md);justify-content:space-between}
 .footer a{color:var(--ac-graphite);text-decoration:none;border-bottom:1px solid var(--ac-platinum)}
@@ -174,7 +195,7 @@ td.neu{color:var(--ac-graphite)}
   <header class="hero">
     <div class="eyebrow"><i data-lucide="bar-chart-3" class="i-sm"></i> Опрос инвестконсультантов</div>
     <h1>Работа ОПП в оценках ИК: <br/>ноябрь 2022 → май 2026</h1>
-    <p class="lede">Сводный анализ 11 волн опроса инвестиционных консультантов о работе Отдела поддержки продаж: динамика по 5 метрикам, разбивка по 7 каналам, NPS-индекс и тематика свободных комментариев.</p>
+    <p class="lede">Сводный анализ 11 волн опроса инвестиционных консультантов о работе Отдела поддержки продаж: динамика по 5 метрикам, разбивка по 6 каналам, NPS-индекс и тематика свободных комментариев.</p>
     <div class="meta">
       <span><i data-lucide="users" class="i-sm"></i> <b class="tabular-nums">1 632</b> ответов</span>
       <span><i data-lucide="calendar" class="i-sm"></i> <b class="tabular-nums">11</b> волн опроса</span>
@@ -340,21 +361,6 @@ td.neu{color:var(--ac-graphite)}
             <span class="tabular-nums">7,2</span>
             <span class="arrow">→</span>
             <span class="tabular-nums sm-last">9,5</span>
-          </div>
-        </div>
-        <div class="sm-panel">
-          <div class="sm-head">
-            <div>
-              <div class="sm-name">Матросов Москва</div>
-              <div class="sm-sub tabular-nums">68 ответов</div>
-            </div>
-            <span class="delta pos tabular-nums">+2,2</span>
-          </div>
-          <svg viewBox="0 0 220 70" class="spark"><line x1="6" y1="29.200000000000003" x2="214" y2="29.200000000000003" stroke="#E0E3E6" stroke-dasharray="2 3" stroke-width="1"/><path d="M6.0,31.6 L26.8,13.0 L47.6,14.7 L68.4,8.9 L89.2,8.0 L110.0,8.7 L130.8,7.5 L151.6,6.0" fill="none" stroke="#E61E14" stroke-width="1.8" stroke-linecap="round"/><circle cx="6.0" cy="31.6" r="2" fill="#E61E14"/><circle cx="26.8" cy="13.0" r="2" fill="#E61E14"/><circle cx="47.6" cy="14.7" r="2" fill="#E61E14"/><circle cx="68.4" cy="8.9" r="2" fill="#E61E14"/><circle cx="89.2" cy="8.0" r="2" fill="#E61E14"/><circle cx="110.0" cy="8.7" r="2" fill="#E61E14"/><circle cx="130.8" cy="7.5" r="2" fill="#E61E14"/><circle cx="151.6" cy="6.0" r="2" fill="#E61E14"/></svg>
-          <div class="sm-foot">
-            <span class="tabular-nums">7,8</span>
-            <span class="arrow">→</span>
-            <span class="tabular-nums sm-last">10,0</span>
           </div>
         </div>
         <div class="sm-panel">
@@ -583,6 +589,132 @@ td.neu{color:var(--ac-graphite)}
           <td class="num tabular-nums pos">−4,0 пп</td>
         </tr></tbody>
     </table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="icon"><i data-lucide="message-square-quote"></i></span> Темы свободных комментариев — что говорят сейлзы</h2>
+    <p class="section-sub">Май 2026, N=236 содержательных ответов с текстом (всего 268 респондентов, 32 ответа — символ-заглушка). Кластеры выделены по ключевым словам, типичные цитаты приведены без редактуры.</p>
+    <div class="disclaimer">
+      <i data-lucide="alert-triangle"></i>
+      <div>Исходный CSV май-2026 пришёл с двойным mojibake-перекодированием — часть русских букв необратимо заменена на символ <b>�</b>. Тематика и счётчики восстановлены по сохранившимся согласным и хвостам слов; цитаты приведены как есть, чтобы не вводить в заблуждение реконструкцией.</div>
+    </div>
+    <div class="theme-grid">
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="zap"></i></span> Скорость взятия в работу</div>
+          <div class="theme-stat tabular-nums">14<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">32 упоминания · самая частая проблемная тема</div>
+        <ul class="theme-quotes">
+          <li>«Ско�о��� вз��и� зада� в �або��»</li>
+          <li>«ждем по 1-2 �а�а»</li>
+          <li>«опе�а�ивно��� вз��и� и �е�ени� за�вок � поме�кой С� �Ч��»</li>
+          <li>«�����ее б�а�� зада�и в �або�е»</li>
+          <li>«Ча��о зада�и подви�а��»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="message-square"></i></span> Коммуникация и обратная связь</div>
+          <div class="theme-stat tabular-nums">6<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">15 упоминаний · телефоны, мессенджеры, статусы</div>
+        <ul class="theme-quotes">
+          <li>«�обави�� номе�а �еле�онов �о���дников в С� �, по ко�о��м можно дозвони����»</li>
+          <li>«Ча��� �о���дников не го�ов� о�ве�а�� на �еле�он»</li>
+          <li>«Хо�ело�� б� вн���ико�по�а�ивн�й ме��ендже�»</li>
+          <li>«и��о�и� пе�епи�ок в ��м»</li>
+          <li>«��о��ба ак��ализи�ова�� номе�а �еле�онов»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="gauge"></i></span> Качество исполнения и вовлечённость</div>
+          <div class="theme-stat tabular-nums">3<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">8 упоминаний · «глубже погружаться», эмпатия</div>
+        <ul class="theme-quotes">
+          <li>«Ско�о��� и ка�е��во о�ве�ов»</li>
+          <li>«�о�л�но��� и вовле�енно��� в �е�ение зап�о�ов»</li>
+          <li>«�ол��е вника�� в ���� п�облем�»</li>
+          <li>«не �ва�ае� вовле�енно��и в �ложн�е кей��»</li>
+          <li>«ка�е��во и�полнени�»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="settings"></i></span> Процессы и автоматизация</div>
+          <div class="theme-stat tabular-nums">2<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">5 упоминаний · ЛК, паспорта, повторяющиеся операции</div>
+        <ul class="theme-quotes">
+          <li>«�о�ело�� б� виде�� п�о�е�� в�полнени�»</li>
+          <li>«�в�ома�изи�ова�� пов�о����ие�� опе�а�ии»</li>
+          <li>«�ол��е ав�ома�иза�ии»</li>
+          <li>«да�� возможно��� о�к��ва�� �У ��»</li>
+          <li>«���� б����ее б�а�� па�по��а»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="alert-triangle"></i></span> Закрытие задач без решения</div>
+          <div class="theme-stat tabular-nums">1<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">2 упоминания · единичные сигналы</div>
+        <ul class="theme-quotes">
+          <li>«зак��ва�� зада�� не до кон�а о�ве�ив»</li>
+          <li>«не зак��ва�� за�вк� п�и комм�ника�ии»</li>
+          <li>«�е зак��вай�е зада��»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="clock"></i></span> Часовые пояса и регионы</div>
+          <div class="theme-stat tabular-nums">1<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">2 упоминания · «Дальний Восток vs Москва»</div>
+        <ul class="theme-quotes">
+          <li>«�е�едава�� зада�и �о���дникам ��� без �азни�� во в�емени»</li>
+          <li>«�о�ле 18:20 зада�и в �або�� бе����� � ���а �о���дниками из �егионов»</li>
+          <li>«� а��и�и�� �ежим �або�� до 19.30»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="briefcase"></i></span> Юрлица, акции, бумаги</div>
+          <div class="theme-stat tabular-nums">&lt;1<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">1 упоминание · единичные кейсы</div>
+        <ul class="theme-quotes">
+          <li>«�ада�и по AGS медленно бе�����»</li>
+          <li>«��об� �� �о� ��о�ми�ова�� ��У»</li>
+        </ul>
+      </div>
+
+      <div class="theme-card is-positive">
+        <div class="theme-head">
+          <div class="theme-title"><span class="ic"><i data-lucide="thumbs-up"></i></span> Позитивные отзывы</div>
+          <div class="theme-stat tabular-nums">23<span class="unit">%</span></div>
+        </div>
+        <div class="theme-sub tabular-nums">53 упоминания · самый частый тип ответа</div>
+        <ul class="theme-quotes">
+          <li>«�па�ибо за ва� ���д!»</li>
+          <li>«��е дево�ки молод��»</li>
+          <li>«Спа�ибо бол��ое в�ем коллегам»</li>
+          <li>«в� л���ие!»</li>
+          <li>«в�е ��пе�»</li>
+          <li>«великолепно»</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 

@@ -21,7 +21,6 @@
       "Бабиян Москва",
       "Алексеев Москва",
       "Алексеев Регионы",
-      "Матросов Москва",
       "Online",
       "B2B"
     ],
@@ -610,118 +609,6 @@
           "quality": 9.43,
           "q911": 9.33,
           "overall": 9.5
-        }
-      }
-    },
-    "Матросов Москва": {
-      "Ноябрь 2022": {
-        "n": 6,
-        "metrics": {
-          "speed_take": 7.83,
-          "speed_exec": 7.83,
-          "quality": 7.33,
-          "q911": 8.17,
-          "overall": null
-        }
-      },
-      "Март 2023": {
-        "n": 5,
-        "metrics": {
-          "speed_take": 9.2,
-          "speed_exec": 8.8,
-          "quality": 9.8,
-          "q911": 9.6,
-          "overall": 9.4
-        }
-      },
-      "Июнь 2023": {
-        "n": 8,
-        "metrics": {
-          "speed_take": 9.12,
-          "speed_exec": 8.88,
-          "quality": 9.75,
-          "q911": 8.88,
-          "overall": 9.25
-        }
-      },
-      "Сентябрь 2023": {
-        "n": 8,
-        "metrics": {
-          "speed_take": 9.75,
-          "speed_exec": 9.62,
-          "quality": 9.62,
-          "q911": 9.62,
-          "overall": 9.75
-        }
-      },
-      "Декабрь 2023": {
-        "n": 12,
-        "metrics": {
-          "speed_take": 9.5,
-          "speed_exec": 9.67,
-          "quality": 9.75,
-          "q911": 9.92,
-          "overall": 9.83
-        }
-      },
-      "Июль 2024": {
-        "n": 13,
-        "metrics": {
-          "speed_take": 9.77,
-          "speed_exec": 9.62,
-          "quality": 9.85,
-          "q911": 9.77,
-          "overall": 9.77
-        }
-      },
-      "Ноябрь 2024": {
-        "n": 15,
-        "metrics": {
-          "speed_take": 9.73,
-          "speed_exec": 9.67,
-          "quality": 9.93,
-          "q911": 10.0,
-          "overall": 9.87
-        }
-      },
-      "Март 2025": {
-        "n": 1,
-        "metrics": {
-          "speed_take": 10.0,
-          "speed_exec": 10.0,
-          "quality": 10.0,
-          "q911": 10.0,
-          "overall": 10.0
-        }
-      },
-      "Июль 2025": {
-        "n": 0,
-        "metrics": {
-          "speed_take": null,
-          "speed_exec": null,
-          "quality": null,
-          "q911": null,
-          "overall": null
-        }
-      },
-      "Октябрь 2025": {
-        "n": 0,
-        "metrics": {
-          "speed_take": null,
-          "speed_exec": null,
-          "quality": null,
-          "q911": null,
-          "overall": null
-        }
-      },
-      "Май 2026": {
-        "n": 0,
-        "metrics": {
-          "speed_take": null,
-          "speed_exec": null,
-          "quality": null,
-          "q911": null,
-          "overall": null
         }
       }
     },
